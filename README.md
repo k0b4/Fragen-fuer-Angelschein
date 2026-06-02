@@ -27,17 +27,20 @@ Die erste Zeile muss Header enthalten.
 
 Pflichtspalten:
 
-- `fachgebiet` (Werte 1-6)
-- `frage`
-- `option_a`
-- `option_b`
-- `option_c`
-- `option_d`
-- `richtige_option` (A/B/C/D)
+- `Fachgebiet` (Werte 1-6)
+- `Frage`
+- `Option_A`
+- `Option_B`
+- `Option_C`
+- `Loesung` (z. B. `A`, `B`, `C`, `1`, `2`, `3` oder der genaue Optionstext)
 
-Optionale Spalte:
+Zusätzlich unterstützte Spalten:
 
-- `erklaerung`
+- `ID` (wird ignoriert)
+- `Option_D` (optional)
+- `Erklaerung` / `Erklärung` (optional)
+
+Hinweis: Der Importer akzeptiert auch alternative Header-Schreibweisen wie `fachgebiet`, `option_a` oder `richtige_option`.
 
 ## Start mit Docker (empfohlen)
 
