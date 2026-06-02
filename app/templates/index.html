@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fragen für Angelschein</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Fragen für Angelschein</h1>
+
+      <section>
+        <h2>XLSX Import</h2>
+        <form id="import-form">
+          <input type="file" id="xlsx-file" name="file" accept=".xlsx" required />
+          <label>
+            <input type="checkbox" id="replace-existing" />
+            Vorhandene Fragen ersetzen
+          </label>
+          <button type="submit">Import starten</button>
+        </form>
+        <p id="import-result"></p>
+      </section>
+
+      <section>
+        <h2>Fragen</h2>
+        <div class="row">
+          <select id="filter-fachgebiet">
+            <option value="">Alle Fachgebiete</option>
+            <option value="1">Fachgebiet 1</option>
+            <option value="2">Fachgebiet 2</option>
+            <option value="3">Fachgebiet 3</option>
+            <option value="4">Fachgebiet 4</option>
+            <option value="5">Fachgebiet 5</option>
+            <option value="6">Fachgebiet 6</option>
+          </select>
+          <input id="search" placeholder="Frage suchen" />
+          <button id="load-questions">Laden</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>FG</th>
+              <th>Frage</th>
+              <th>Richtig</th>
+              <th>Aktion</th>
+            </tr>
+          </thead>
+          <tbody id="question-body"></tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Frage bearbeiten</h2>
+        <form id="edit-form">
+          <input type="number" id="edit-id" placeholder="ID" required readonly />
+          <input type="number" id="edit-fachgebiet" min="1" max="6" placeholder="Fachgebiet" required />
+          <textarea id="edit-frage" placeholder="Frage" required></textarea>
+          <input id="edit-a" placeholder="Option A" required />
+          <input id="edit-b" placeholder="Option B" required />
+          <input id="edit-c" placeholder="Option C" required />
+          <input id="edit-d" placeholder="Option D" required />
+          <input id="edit-richtig" maxlength="1" placeholder="Richtige Option (A-D)" required />
+          <textarea id="edit-erklaerung" placeholder="Erklärung (optional)"></textarea>
+          <button type="submit">Speichern</button>
+        </form>
+        <p id="edit-result"></p>
+      </section>
+
+      <section>
+        <h2>Test erzeugen (30 Fragen)</h2>
+        <p>Automatisch 5 Fragen aus jedem der 6 Fachgebiete.</p>
+        <button id="generate-test">Neuen Test erzeugen</button>
+        <pre id="test-output"></pre>
+        <pre id="solution-output"></pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
