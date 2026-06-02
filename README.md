@@ -1,19 +1,25 @@
 # Fragen für Angelschein
 
-Eigenständiges Projekt zur Verwaltung von Angelschein-Fragen mit:
+Webanwendung zur Verwaltung von Angelschein-Fragen mit XLSX-Import, Bearbeitung im Browser und automatischer Testgenerierung.
 
-- XLSX-Import in eine Datenbank
-- Weboberfläche zum Bearbeiten einzelner Fragen
-- automatischer Test-Generierung (30 Fragen)
-- automatischer Lösungsausgabe
-- Docker-basierter Ausführung
+## Funktionen
 
-## Anforderungen
+- XLSX-Import in die Datenbank
+- Fragenliste mit Filter (`fachgebiet`) und Suche
+- Bearbeiten einzelner Fragen
+- Testgenerierung mit genau 30 Fragen
+- Lösungsausgabe zum erzeugten Test
+
+## Testlogik
 
 - 6 Fachgebiete
-- Pro Test genau 30 Fragen
-- Pro Fachgebiet genau 5 Fragen
-- Hohe Abwechslung durch gewichtete Auswahl (weniger genutzte Fragen werden bevorzugt)
+- genau 5 Fragen pro Fachgebiet
+- insgesamt 30 Fragen pro Test
+
+## Voraussetzungen
+
+- Docker Desktop **oder** Python 3.12+
+- Port `8080` frei (bei Docker)
 
 ## XLSX-Format
 
@@ -21,7 +27,7 @@ Die erste Zeile muss Header enthalten.
 
 Pflichtspalten:
 
-- `fachgebiet` (1-6)
+- `fachgebiet` (Werte 1-6)
 - `frage`
 - `option_a`
 - `option_b`
@@ -33,45 +39,67 @@ Optionale Spalte:
 
 - `erklaerung`
 
-## Start mit Docker
+## Start mit Docker (empfohlen)
+
+Im Projektordner ausführen:
 
 ```bash
 docker compose up --build
 ```
 
-Danach im Browser öffnen:
+Dann öffnen:
 
 - http://localhost:8080
 
-## Nutzung
-
-1. XLSX-Datei hochladen
-2. Fragen filtern/suchen
-3. Frage auswählen und bearbeiten
-4. Test erzeugen (30 Fragen)
-5. Lösung direkt darunter einsehen
+Die Datenbank liegt in `data/angelschein.db` und bleibt durch das gemountete Volume erhalten.
 
 ## Lokaler Start ohne Docker
+
+Im Projektordner ausführen:
 
 ```bash
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-## Neues GitHub-Repository erstellen
+Dann öffnen:
 
-Im Projektordner `angelschein-quiz`:
+- http://127.0.0.1:8000
 
-```bash
-git init
-git add .
-git commit -m "Initial commit: Angelschein Fragenprojekt"
-```
+## Nutzung Schritt für Schritt
 
-Dann Repository auf GitHub anlegen und Remote setzen:
+1. **XLSX importieren**
+	- Im Bereich **XLSX Import** Datei auswählen
+	- Optional **Vorhandene Fragen ersetzen** aktivieren
+	- Auf **Import starten** klicken
 
-```bash
-git remote add origin <DEIN_GITHUB_REPO_URL>
-git branch -M main
-git push -u origin main
-```
+2. **Fragen anzeigen/filtern**
+	- Fachgebiet auswählen und/oder Suchbegriff eingeben
+	- Auf **Laden** klicken
+
+3. **Frage bearbeiten**
+	- In der Tabelle bei einer Frage auf **Bearbeiten** klicken
+	- Felder anpassen und mit **Speichern** übernehmen
+
+4. **Test erzeugen**
+	- Auf **Neuen Test erzeugen** klicken
+	- Der Test wird direkt darunter angezeigt
+
+5. **Lösungen einsehen**
+	- Die zugehörigen richtigen Optionen erscheinen automatisch im Lösungsbereich
+
+## API-Übersicht (optional)
+
+- `POST /api/import/xlsx` – XLSX importieren
+- `GET /api/questions` – Fragenliste (optional mit `fachgebiet`, `search`)
+- `PUT /api/questions/{question_id}` – Frage aktualisieren
+- `POST /api/tests/generate` – neuen Test erzeugen
+- `GET /api/tests/{test_id}/solution` – Lösungen zu einem Test
+
+## Häufige Fehler
+
+- **"Bitte eine XLSX-Datei hochladen."**
+  - Es wurde keine `.xlsx`-Datei ausgewählt.
+
+- **"Test konnte nicht erstellt werden" / Validierungsfehler**
+  - Es sind noch nicht genug Fragen in allen 6 Fachgebieten vorhanden.
